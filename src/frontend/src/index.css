@@ -1,0 +1,182 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: "Bricolage Grotesque", sans-serif;
+    --font-body: "General Sans", sans-serif;
+    --font-mono: "Geist Mono", monospace;
+    --radius: 0.5rem;
+
+    --background: 0.99 0.005 260;
+    --foreground: 0.15 0.01 260;
+    --card: 1.0 0.0 0;
+    --card-foreground: 0.15 0.01 260;
+    --popover: 1.0 0.0 0;
+    --popover-foreground: 0.15 0.01 260;
+
+    --primary: 0.68 0.18 200;
+    --primary-foreground: 0.99 0 0;
+
+    --secondary: 0.95 0.01 200;
+    --secondary-foreground: 0.2 0.01 200;
+    --muted: 0.95 0.01 260;
+    --muted-foreground: 0.48 0.01 260;
+
+    --accent: 0.68 0.18 200;
+    --accent-foreground: 0.99 0 0;
+
+    --destructive: 0.58 0.2 25;
+    --destructive-foreground: 0.99 0 0;
+
+    --border: 0.9 0.01 260;
+    --input: 0.9 0.01 260;
+    --ring: 0.68 0.18 200;
+
+    --chart-1: 0.65 0.22 145;
+    --chart-2: 0.68 0.18 65;
+    --chart-3: 0.6 0.22 25;
+    --chart-4: 0.68 0.18 200;
+    --chart-5: 0.72 0.12 280;
+
+    --sidebar: 0.98 0 0;
+    --sidebar-foreground: 0.15 0.01 260;
+    --sidebar-primary: 0.68 0.18 200;
+    --sidebar-primary-foreground: 0.99 0 0;
+    --sidebar-accent: 0.95 0.01 260;
+    --sidebar-accent-foreground: 0.2 0.01 260;
+    --sidebar-border: 0.9 0.01 260;
+    --sidebar-ring: 0.68 0.18 200;
+  }
+
+  .dark {
+    --background: 0.13 0.006 260;
+    --foreground: 0.93 0.008 260;
+    --card: 0.17 0.008 260;
+    --card-foreground: 0.93 0.008 260;
+    --popover: 0.2 0.01 260;
+    --popover-foreground: 0.93 0.008 260;
+
+    --primary: 0.72 0.2 200;
+    --primary-foreground: 0.13 0 0;
+
+    --secondary: 0.24 0.025 200;
+    --secondary-foreground: 0.8 0.01 260;
+    --muted: 0.22 0.008 260;
+    --muted-foreground: 0.56 0.01 260;
+
+    --accent: 0.72 0.2 200;
+    --accent-foreground: 0.13 0 0;
+
+    --destructive: 0.62 0.22 25;
+    --destructive-foreground: 0.13 0 0;
+
+    --border: 0.26 0.01 260;
+    --input: 0.26 0.01 260;
+    --ring: 0.72 0.2 200;
+
+    --chart-1: 0.65 0.22 145;
+    --chart-2: 0.68 0.2 65;
+    --chart-3: 0.62 0.24 25;
+    --chart-4: 0.72 0.2 200;
+    --chart-5: 0.68 0.15 280;
+
+    --sidebar: 0.16 0.008 260;
+    --sidebar-foreground: 0.93 0.008 260;
+    --sidebar-primary: 0.72 0.2 200;
+    --sidebar-primary-foreground: 0.13 0 0;
+    --sidebar-accent: 0.22 0.008 260;
+    --sidebar-accent-foreground: 0.8 0.01 260;
+    --sidebar-border: 0.26 0.01 260;
+    --sidebar-ring: 0.72 0.2 200;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+  html {
+    color-scheme: dark;
+  }
+}
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "General Sans";
+  src: url("/assets/fonts/GeneralSans.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/assets/fonts/GeistMono.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@layer utilities {
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .prob-bar-win {
+    @apply bg-chart-1;
+  }
+
+  .prob-bar-draw {
+    @apply bg-chart-2;
+  }
+
+  .prob-bar-loss {
+    @apply bg-chart-3;
+  }
+
+  .confidence-high {
+    @apply ring-2 ring-chart-1;
+  }
+
+  .confidence-medium {
+    @apply ring-2 ring-chart-2;
+  }
+
+  .confidence-low {
+    @apply ring-2 ring-chart-3;
+  }
+
+  .gradient-primary {
+    background: linear-gradient(
+      135deg,
+      oklch(var(--primary) / 0.15),
+      oklch(var(--accent) / 0.05)
+    );
+  }
+
+  .shadow-subtle {
+    box-shadow: var(--shadow-subtle);
+  }
+
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+
+  .text-gradient-primary {
+    background: linear-gradient(
+      135deg,
+      oklch(var(--primary)),
+      oklch(0.82 0.22 200)
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}

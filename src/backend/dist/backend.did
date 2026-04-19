@@ -1,0 +1,91 @@
+type Timestamp = int;
+type TeamForm = 
+ record {
+   last5: vec FormResult;
+   teamName: text;
+ };
+type Sport = 
+ variant {
+   basketball;
+   football;
+ };
+type Prediction = 
+ record {
+   awayWinPct: nat;
+   confidenceExplanation: text;
+   confidenceScore: nat;
+   drawPct: nat;
+   homeWinPct: nat;
+   predictedScore: text;
+ };
+type MatchSummary = 
+ record {
+   awayTeam: text;
+   awayWinPct: nat;
+   confidenceScore: nat;
+   drawPct: nat;
+   homeTeam: text;
+   homeWinPct: nat;
+   id: MatchId;
+   kickoffTime: Timestamp;
+   league: text;
+   sport: Sport;
+   status: MatchStatus;
+ };
+type MatchStatus = 
+ variant {
+   completed;
+   upcoming;
+ };
+type MatchId = nat;
+type MatchFilter = 
+ record {
+   league: opt text;
+   sport: opt Sport;
+   status: opt MatchStatus;
+ };
+type Match = 
+ record {
+   awayForm: TeamForm;
+   awayTeam: text;
+   headToHead: vec HeadToHeadEntry;
+   homeForm: TeamForm;
+   homeTeam: text;
+   id: MatchId;
+   keyStats: KeyStats;
+   kickoffTime: Timestamp;
+   league: text;
+   prediction: Prediction;
+   sport: Sport;
+   status: MatchStatus;
+   venue: text;
+ };
+type KeyStats = 
+ record {
+   awayRecord: text;
+   homeRecord: text;
+   recentStreak: text;
+ };
+type HeadToHeadEntry = 
+ record {
+   awayScore: nat;
+   awayTeam: text;
+   date: Timestamp;
+   homeScore: nat;
+   homeTeam: text;
+ };
+type FormResult = 
+ variant {
+   draw;
+   loss;
+   win;
+ };
+service : {
+  addMatch: (sport: Sport, status: MatchStatus, homeTeam: text, awayTeam:
+   text, kickoffTime: Timestamp, league: text, venue: text, prediction:
+   Prediction, homeForm: TeamForm, awayForm: TeamForm, headToHead:
+   vec HeadToHeadEntry, keyStats: KeyStats) -> (MatchId);
+  getMatch: (id: MatchId) -> (opt Match) query;
+  listLeagues: () -> (vec text) query;
+  listMatches: (filter: MatchFilter) -> (vec MatchSummary) query;
+}

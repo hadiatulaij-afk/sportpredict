@@ -1,0 +1,22 @@
+{
+  "overview": "A sports prediction app that displays AI-powered match predictions for football and basketball. Browse upcoming and recent matches, view win/draw/loss probabilities, team form, head-to-head records, and confidence ratings.",
+  "features": [
+    "Football & basketball match listings",
+    "Win/draw/loss probability bars",
+    "Confidence score indicators",
+    "Match detail with predicted score",
+    "Team form and head-to-head history",
+    "Filter by sport, date, and league",
+    "Search by team name",
+    "Responsive dark-themed design"
+  ],
+  "category": "sports",
+  "tags": [
+    "sports",
+    "predictions",
+    "football",
+    "basketball",
+    "analytics"
+  ],
+  "last_updated": "2026-04-19T13:42:29.369Z"
+}

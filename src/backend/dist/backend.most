@@ -1,0 +1,52 @@
+// Version: 1.0.0
+type FormResult__429032897 = {#draw; #loss; #win};
+type HeadToHeadEntry__822719299 =
+  {
+    awayScore : Nat;
+    awayTeam : Text;
+    date : Timestamp__301639476;
+    homeScore : Nat;
+    homeTeam : Text
+  };
+type KeyStats__837457791 =
+  {awayRecord : Text; homeRecord : Text; recentStreak : Text};
+type MatchId__543136929 = Nat;
+type MatchStatus__427144453 = {#completed; #upcoming};
+type Match__66421370 =
+  {
+    awayForm : TeamForm__812509667;
+    awayTeam : Text;
+    headToHead : [HeadToHeadEntry__822719299];
+    homeForm : TeamForm__812509667;
+    homeTeam : Text;
+    id : MatchId__543136929;
+    keyStats : KeyStats__837457791;
+    kickoffTime : Timestamp__301639476;
+    league : Text;
+    prediction : Prediction__695295417;
+    sport : Sport__892752356;
+    status : MatchStatus__427144453;
+    venue : Text
+  };
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Prediction__695295417 =
+  {
+    awayWinPct : Nat;
+    confidenceExplanation : Text;
+    confidenceScore : Nat;
+    drawPct : Nat;
+    homeWinPct : Nat;
+    predictedScore : Text
+  };
+type Sport__892752356 = {#basketball; #football};
+type TeamForm__812509667 = {last5 : [FormResult__429032897]; teamName : Text};
+type Timestamp__301639476 = Int;
+actor {
+  stable matches :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Match__66421370]];
+      var elementIndex : Nat__490723111
+    }
+};
